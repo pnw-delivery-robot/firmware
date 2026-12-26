@@ -4,12 +4,14 @@ Microcontroller firmware for the PNW campus delivery robot (Mechatronics: Ian, H
 
 ## Scope
 
-The cart has two driven wheels and two casters (decision D-013 in campus-delivery-robot), so there is no custom
-motor board and no microcontroller in the drive path:
+The cart has two driven wheels, two casters at the back and two small wheels in front that keep it from tipping
+([the design](https://github.com/pnw-delivery-robot/campus-delivery-robot/pull/73), current but not ready to build).
+There is no custom motor board and no microcontroller in the drive path:
 
 - Two goBILDA 5204 Yellow Jacket 71.2:1 gearmotors with encoders (D-030), 12 V
 - A RoboClaw 2x30A runs the speed loop itself, over USB from the Raspberry Pi 5 (D-013, D-015)
 - The E-stop cuts motor power in hardware, not only in software
+- A spring brake on each driven wheel clamps when power is cut, so the cart is held still
 
 What this repo holds: the RoboClaw's settings as a file, the bench tests and their results, and any small firmware
 the team still needs, such as for power monitoring.
@@ -18,7 +20,7 @@ the team still needs, such as for power monitoring.
 
 - The RoboClaw can stop the motors when the computer goes quiet, but its ROS 2 driver never turns that on. Set it, then
   test it: wheels off the ground, pull the USB cable while driving, and the wheels must stop.
-- An E-stop that cuts motor power also removes motor braking, so the cart may roll on a ramp. Test how it is held.
+- The spring brakes are a drawing so far. Test that they hold the loaded cart on a ramp with the power off.
 
 ## The contract with the robot computer
 
