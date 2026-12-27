@@ -1,6 +1,8 @@
 # Firmware
 
-Microcontroller firmware for the PNW campus delivery robot (Mechatronics: Ian, Hunter; Electrical team).
+Motor controller settings, bench tests, emergency stop and power for the PNW campus delivery robot (Mechatronics: Ian, Hunter; Electrical: Samudra,
+JacJac). **There is no code or test result here yet** (27 December 2026): nothing is bought. What to do first:
+[the Mechatronics list](https://github.com/pnw-delivery-robot/firmware/issues/1) and [the Electrical list](https://github.com/pnw-delivery-robot/firmware/issues/2).
 
 ## Scope
 
