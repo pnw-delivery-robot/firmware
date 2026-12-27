@@ -5,7 +5,7 @@ Microcontroller firmware for the PNW campus delivery robot (Mechatronics: Ian, H
 ## Scope
 
 The cart has two driven wheels, two casters at the back and two small wheels in front that keep it from tipping
-([the design](https://github.com/pnw-delivery-robot/campus-delivery-robot/pull/73), current but not ready to build).
+([the design](https://github.com/pnw-delivery-robot/campus-delivery-robot/blob/main/docs/cart-explained.md), current but not ready to build).
 There is no custom motor board and no microcontroller in the drive path:
 
 - Two goBILDA 5204 Yellow Jacket 71.2:1 gearmotors with encoders (D-030), 12 V
@@ -18,14 +18,16 @@ the team still needs, such as for power monitoring.
 
 ## Open before anyone drives near people
 
-- The RoboClaw can stop the motors when the computer goes quiet, but its ROS 2 driver never turns that on. Set it, then
-  test it: wheels off the ground, pull the USB cable while driving, and the wheels must stop.
+- The RoboClaw can stop the motors when the computer goes quiet, but the maker's ROS 2 driver never turns that on. Our own
+  driver code ([cart_base](https://github.com/pnw-delivery-robot/campus-delivery-robot/tree/main/cart_base)) sets it and checks
+  it, but has only met a pretend controller, and nothing uses it yet. Test it on the real one: wheels off the ground, pull the
+  USB cable while driving, and the wheels must stop.
 - The spring brakes are a drawing so far. Test that they hold the loaded cart on a ramp with the power off.
 
 ## The contract with the robot computer
 
 Research goal RG-D5 (in campus-delivery-robot issues) defines it: topics, message types, units, rates and
-frames, signed off by Mechatronics and CS. Until then, match the simulation:
+frames, signed off by Mechatronics and CS. Until then, match what the old Gazebo simulator used:
 `/cmd_vel` (`geometry_msgs/Twist`, m/s and rad/s) in, `/odom` (`nav_msgs/Odometry`) and
 `/joint_states` out, 50 Hz.
 
